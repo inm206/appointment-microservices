@@ -1,0 +1,8 @@
+Flask
+Jinja2
+Flask-RESTful
+jsonschema
+six
+swagger_py_codegen
+requests
+flask_cors

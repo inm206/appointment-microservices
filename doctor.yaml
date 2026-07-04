@@ -1,0 +1,85 @@
+swagger: "2.0"
+info:
+  description: "This is a Doctor Microservice. It provides information about dentists"
+  version: "1.0.0"
+  title: "Doctor Service"
+  contact:
+    email: "i.mbira@student.unsw.edu.au"
+
+host: "localhost"
+basePath: "/v1"
+tags:
+- name: "doctors"
+  description: "Everything about the dentists"
+schemes:
+- "http"
+paths:
+  /doctors:
+    get:
+      tags:
+      - "doctors"
+      summary: "Gets available dentists"
+      description: "Will return list of available dentists"
+      operationId: "getDentists"
+      produces:
+      - "application/json"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+            $ref: "#/definitions/Dentists"
+  /doctors/{id}:
+    get:
+      tags:
+      - "doctors"
+      summary: "Gets dentist information"
+      description: "Will return dentist info"
+      operationId: "getDentistInfo"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "id"
+        in: "path"
+        description: "ID of dentist return"
+        required: true
+        type: "integer"
+        format: "int64"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+            $ref: "#/definitions/DentistInfo"
+        400:
+          description: "Invalid ID supplied"
+        404:
+          description: "Dentist not found"
+
+ 
+definitions:
+  Dentists:
+    type: "array"
+    items:
+      type: object
+      properties:
+        id:
+          type: "integer"
+          format: "int64"
+        name:
+          type: "string"
+        location:
+          type: string
+        specialization:
+          type: string
+  DentistInfo:
+    type: "object"
+    properties:
+      id:
+        type: "integer"
+        format: "int64"
+      name:
+        type: "string"
+      location:
+        type: "string"
+      specialization:
+        type: "string"
+  

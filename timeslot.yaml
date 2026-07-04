@@ -1,0 +1,140 @@
+swagger: "2.0"
+info:
+  description: "This is a Timeslot Microservice. It provides information about dentists appointments/availability"
+  version: "1.0.0"
+  title: "Timeslot Service"
+  contact:
+    email: "i.mbira@student.unsw.edu.au"
+
+host: "localhost"
+basePath: "/v1"
+tags:
+- name: "timeslots"
+  description: "Everything about the dentists appointment timeslots"
+schemes:
+- "http"
+paths:
+  /timeslots:
+    get:
+      tags:
+      - "timeslots"
+      summary: "Gets available timeslots"
+      description: "Will return list of available timeslots for each dentist"
+      operationId: "getTimeslots"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "date"
+        in: "query"
+        description: "Date to get available timeslots"
+        required: true
+        type: "string"
+        format: "date"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+            $ref: "#/definitions/Timeslots"
+  /timeslots/{id}:
+    post:
+      tags:
+      - "timeslots"
+      summary: "Reserve appointment with dentist {id}"
+      description: "Will reserve an appointment with the dentist specified by {id} at the specified date and time"
+      operationId: "makeAppointment"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "id"
+        in: "path"
+        description: "ID of dentist for appointment"
+        required: true
+        type: "integer"
+        format: "int64"
+      - name: "appointmentDate"
+        in: "query"
+        description: "Date of appointment"
+        required: true
+        type: "string"
+        format: "date"
+      - name: "appointmentTime"
+        in: "query"
+        description: "Time of appointment"
+        required: true
+        type: "string"
+        format: "time"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+            $ref: "#/definitions/Appointment"
+        404:
+          description: "Timeslot unavailable or dentist not found"
+  /timeslots/{appointment_id}:
+    delete:
+      tags:
+      - "timeslots"
+      summary: "Cancel appointment {appointment_id}"
+      description: "Will cancel the appointment specified by the provided appointment_id"
+      operationId: "cancelAppointment"
+      produces:
+      - "application/json"
+      parameters:
+      - name: "appointment_id"
+        in: "path"
+        description: "ID of appointment"
+        required: true
+        type: "string"
+      responses:
+        200:
+          description: "successful operation"
+          schema:
+            $ref: "#/definitions/AppointmentCancel"
+        404:
+          description: "Timeslot unavailable or dentist not found"
+
+ 
+definitions:
+  Timeslots:
+    type: "object"
+    properties:
+      doctor_id:
+        type: "integer"
+      doctor:
+        type: "string"
+      date:
+        type: "string"
+        format: "date"
+      availability:
+        type: "array"
+        items:
+          type: string
+  
+  Appointment:
+    type: "object"
+    properties:
+      appointment_id:
+        type: "string"
+      doctor_id:
+        type: "integer"
+      date:
+        type: "string"
+        format: "date"
+      time:
+        type: "string"
+        format: "time"
+
+  AppointmentCancel:
+    type: "object"
+    properties:
+      appointment_date:
+        type: "string"
+      appointment_time:
+        type: "string"
+        format: "time"
+      doctor:
+        type: "string"
+      status:
+        type: "string"
+      
+  
